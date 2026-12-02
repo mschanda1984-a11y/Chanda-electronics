@@ -6,22 +6,22 @@
     <title>Chanda Electronics Store - Karachi</title>
     <style>
         body { font-family: Helvetica, Arial, sans-serif; margin: 0; padding: 0; background-color: #f0f2f5; color: #1c1e21; }
-        .navbar { background-color: #1877f2; color: white; padding: 12px 20px; display: flex; justify-content: space-between; align-items: center; position: sticky; top: 0; z-index: 999; box-shadow: 0 2px 4px rgba(0,0,0,0.1); }
+        .navbar { background-color: #1877f2; color: white; padding: 14px 15px; text-align: center; position: sticky; top: 0; z-index: 999; box-shadow: 0 2px 4px rgba(0,0,0,0.1); }
         .navbar h1 { margin: 0; font-size: 22px; }
-        .admin-btn { background: rgba(255,255,255,0.2); color: white; border: none; padding: 8px 14px; border-radius: 6px; cursor: pointer; font-weight: bold; }
-        .profile-header { background: white; box-shadow: 0 1px 2px rgba(0,0,0,0.1); margin-bottom: 15px; }
-        .cover-photo { background: linear-gradient(135deg, #0d47a1, #1877f2); height: 130px; max-width: 800px; margin: 0 auto; border-bottom-left-radius: 8px; border-bottom-right-radius: 8px; display: flex; align-items: center; justify-content: center; color: white; font-size: 20px; font-weight: bold; text-align: center; padding: 0 15px; }
-        .profile-info { max-width: 760px; margin: 0 auto; padding: 15px 20px; }
-        .store-title h2 { margin: 0; font-size: 24px; color: #050505; }
-        .store-title p { margin: 4px 0 0; color: #65676b; font-size: 14px; }
-        .feed-container { max-width: 600px; margin: 0 auto; padding: 0 10px 40px; }
         
-        /* Create Post Box */
-        .create-post { display: none; background: white; border-radius: 8px; padding: 15px; box-shadow: 0 1px 2px rgba(0,0,0,0.2); margin-bottom: 15px; border: 2px solid #1877f2; }
-        .create-post h3 { margin: 0 0 10px; font-size: 16px; color: #1877f2; border-bottom: 1px solid #eee; padding-bottom: 8px; }
+        .profile-header { background: white; box-shadow: 0 1px 2px rgba(0,0,0,0.1); margin-bottom: 15px; }
+        .cover-photo { background: linear-gradient(135deg, #0d47a1, #1877f2); height: 100px; max-width: 800px; margin: 0 auto; display: flex; align-items: center; justify-content: center; color: white; font-size: 18px; font-weight: bold; text-align: center; padding: 0 15px; }
+        .profile-info { max-width: 760px; margin: 0 auto; padding: 15px; text-align: center; }
+        .store-title h2 { margin: 0; font-size: 22px; color: #050505; }
+        .store-title p { margin: 4px 0 0; color: #65676b; font-size: 14px; }
+        
+        .feed-container { max-width: 600px; margin: 0 auto; padding: 0 10px 40px; }
+
+        /* Direct Open Post Box */
+        .create-post { background: white; border-radius: 8px; padding: 15px; box-shadow: 0 2px 6px rgba(0,0,0,0.2); margin-bottom: 20px; border: 2px solid #1877f2; }
+        .create-post h3 { margin: 0 0 10px; font-size: 17px; color: #1877f2; border-bottom: 1px solid #eee; padding-bottom: 8px; }
         .create-post input, .create-post textarea { width: 100%; padding: 10px; margin-bottom: 10px; border: 1px solid #dddfe2; border-radius: 6px; box-sizing: border-box; font-size: 14px; }
         .post-submit-btn { background: #1877f2; color: white; border: none; padding: 12px; width: 100%; border-radius: 6px; font-weight: bold; font-size: 15px; cursor: pointer; }
-        .logout-btn { background: #e4e6eb; color: #050505; border: none; padding: 5px 10px; border-radius: 4px; cursor: pointer; float: right; font-size: 12px; }
 
         /* Product Post Card */
         .post-card { background: white; border-radius: 8px; box-shadow: 0 1px 2px rgba(0,0,0,0.2); margin-bottom: 16px; overflow: hidden; }
@@ -30,7 +30,7 @@
         .avatar { width: 40px; height: 40px; background: #1877f2; color: white; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: bold; font-size: 18px; }
         .author-details h4 { margin: 0; font-size: 15px; }
         .author-details span { font-size: 12px; color: #65676b; }
-        .del-post-btn { display: none; background: #ffebe9; color: #d32f2f; border: 1px solid #ffcdd2; padding: 6px 12px; border-radius: 4px; cursor: pointer; font-size: 12px; font-weight: bold; }
+        .del-post-btn { background: #ffebe9; color: #d32f2f; border: 1px solid #ffcdd2; padding: 6px 12px; border-radius: 4px; cursor: pointer; font-size: 12px; font-weight: bold; }
 
         .post-body { padding: 0 16px 12px; }
         .post-body h3 { margin: 5px 0; font-size: 18px; color: #050505; }
@@ -52,8 +52,7 @@
 <body>
 
 <div class="navbar">
-    <h1>Chanda Electronics</h1>
-    <button class="admin-btn" id="loginBtn" onclick="toggleAdminLogin()">Admin Post / Login</button>
+    <h1>Chanda Electronics Store</h1>
 </div>
 
 <div class="profile-header">
@@ -67,13 +66,13 @@
 </div>
 
 <div class="feed-container">
-    <div class="create-post" id="adminPanel">
-        <button class="logout-btn" onclick="logoutAdmin()">Logout</button>
-        <h3>Nayi Product Post Lagayein</h3>
+    <!-- Direct Open Create Post Box -->
+    <div class="create-post">
+        <h3>➕ Nayi Product Post Lagayein</h3>
         <input type="text" id="prodName" placeholder="Product ka Naam (maslan: 12V BLDC Fan Kit)">
         <input type="number" id="prodPrice" placeholder="Rate / Qeemat (maslan: 1850)">
         <textarea id="prodDesc" rows="2" placeholder="Item ki tafseel likhein..."></textarea>
-        <label style="font-size: 13px; color: #1877f2; font-weight: bold; display: block; margin-bottom: 5px;">Gallery se Tasveer Chunein:</label>
+        <label style="font-size: 14px; color: #1877f2; font-weight: bold; display: block; margin-bottom: 5px;">Gallery se Tasveer Chunein:</label>
         <input type="file" id="prodImage" accept="image/*">
         <button class="post-submit-btn" onclick="addProduct()">Post Publish Karein</button>
     </div>
@@ -125,7 +124,6 @@
     ];
 
     let posts = JSON.parse(localStorage.getItem("chandaFBPosts")) || defaultPosts;
-    let isAdmin = false;
     let currentProduct = "";
     let currentPrice = 0;
 
@@ -144,7 +142,7 @@
                             <span>${post.time} • Karachi</span>
                         </div>
                     </div>
-                    <button class="del-post-btn" style="display: ${isAdmin ? 'block' : 'none'};" onclick="deletePost(${post.id})">Delete Post</button>
+                    <button class="del-post-btn" onclick="deletePost(${post.id})">Delete Post</button>
                 </div>
                 <div class="post-body">
                     <h3>${post.name}</h3>
@@ -160,11 +158,30 @@
         });
     }
 
-    function toggleAdminLogin() {
-        let pass = prompt("Admin Password Likhein (Default: admin123):");
-        if (pass === "admin123") {
-            isAdmin = true;
-            document.getElementById("adminPanel").style.display = "block";
-            document.getElementById("loginBtn").style.display = "none";
-            renderFeed();
-        } else if (pass !== null) {
+    function addProduct() {
+        const name = document.getElementById("prodName").value;
+        const price = document.getElementById("prodPrice").value;
+        const desc = document.getElementById("prodDesc").value;
+        const imageInput = document.getElementById("prodImage");
+
+        if (!name || !price) {
+            alert("Item ka naam aur rate zaroor likhein.");
+            return;
+        }
+
+        if (imageInput.files && imageInput.files[0]) {
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                savePost(name, price, desc, e.target.result);
+            };
+            reader.readAsDataURL(imageInput.files[0]);
+        } else {
+            savePost(name, price, desc, "https://placeholder.com" + encodeURIComponent(name));
+        }
+    }
+
+    function savePost(name, price, desc, imageData) {
+        const newPost = {
+            id: Date.now(),
+            name: name,
+            price: parseInt(price),
