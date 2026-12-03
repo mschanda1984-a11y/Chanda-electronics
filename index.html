@@ -5,92 +5,93 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Chanda Electronics Store - Karachi</title>
     <style>
-        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; margin: 0; padding: 0; background-color: #f5f5f5; color: #212121; }
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; margin: 0; padding: 0; background-color: #f4f7f6; color: #222; }
         
-        /* Modern Store Header */
-        header { background: linear-gradient(90deg, #1a237e, #283593); color: white; padding: 20px 15px; text-align: center; box-shadow: 0 2px 5px rgba(0,0,0,0.2); }
-        header h1 { margin: 0; font-size: 24px; letter-spacing: 0.5px; }
-        header p { margin: 6px 0 0; font-size: 14px; color: #c5cae9; }
-        .top-bar { background: #ff6f00; color: white; text-align: center; padding: 8px; font-size: 13px; font-weight: bold; }
+        /* Premium Dark Green & Gold Header */
+        header { background: linear-gradient(135deg, #004d40, #00695c); color: white; padding: 24px 15px; text-align: center; border-bottom: 4px solid #ffb300; }
+        header h1 { margin: 0; font-size: 26px; letter-spacing: 0.5px; color: #ffffff; }
+        header p { margin: 6px 0 0; font-size: 14px; color: #e0f2f1; }
+        .promo-strip { background: #ffb300; color: #1b1b1b; text-align: center; padding: 8px; font-size: 13px; font-weight: bold; }
 
-        .container { max-width: 1000px; margin: 15px auto; padding: 0 12px 40px; }
+        .container { max-width: 1050px; margin: 20px auto; padding: 0 15px 40px; }
 
-        /* Direct Item Add Box */
-        .add-box { background: white; border-radius: 10px; padding: 16px; box-shadow: 0 2px 8px rgba(0,0,0,0.1); margin-bottom: 20px; border-top: 4px solid #ff6f00; }
-        .add-box h3 { margin: 0 0 12px; color: #1a237e; font-size: 17px; }
-        .form-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 10px; margin-bottom: 10px; }
-        .add-box input, .add-box textarea { width: 100%; padding: 10px; border: 1px solid #ccc; border-radius: 6px; box-sizing: border-box; font-size: 14px; }
-        .save-btn { background: #1a237e; color: white; border: none; padding: 12px; width: 100%; border-radius: 6px; font-weight: bold; font-size: 15px; cursor: pointer; }
-        .save-btn:hover { background: #0d1642; }
+        /* Secret Admin Box (Hidden from Customers) */
+        .admin-box { display: none; background: #fff8e1; border-radius: 10px; padding: 18px; box-shadow: 0 4px 12px rgba(0,0,0,0.1); margin-bottom: 25px; border: 2px solid #ffb300; }
+        .admin-box h3 { margin: 0 0 12px; color: #004d40; font-size: 18px; }
+        .form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 10px; margin-bottom: 10px; }
+        .admin-box input, .admin-box textarea { width: 100%; padding: 10px; border: 1px solid #ccc; border-radius: 6px; box-sizing: border-box; font-size: 14px; }
+        .publish-btn { background: #004d40; color: white; border: none; padding: 12px; width: 100%; border-radius: 6px; font-weight: bold; font-size: 15px; cursor: pointer; }
+        .publish-btn:hover { background: #00332c; }
 
-        /* Product Grid (2 Columns on Mobile, 3-4 on Desktop) */
-        .section-title { font-size: 18px; font-weight: bold; margin-bottom: 12px; color: #1a237e; border-left: 4px solid #ff6f00; padding-left: 10px; }
-        .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 12px; }
+        /* Shopping Catalog Grid */
+        .catalog-title { font-size: 20px; font-weight: bold; margin-bottom: 15px; color: #004d40; border-left: 5px solid #ffb300; padding-left: 10px; }
+        .products-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 15px; }
         
-        .item-card { background: white; border-radius: 8px; overflow: hidden; box-shadow: 0 1px 4px rgba(0,0,0,0.12); display: flex; flex-direction: column; justify-content: space-between; }
-        .item-card img { width: 100%; height: 150px; object-fit: cover; background: #eee; }
-        .item-details { padding: 10px; }
-        .item-details h4 { margin: 0 0 5px; font-size: 15px; color: #212121; }
-        .item-details p { margin: 0 0 8px; font-size: 12px; color: #666; }
-        .item-price { color: #e65100; font-size: 17px; font-weight: bold; margin-bottom: 8px; }
+        .product-card { background: white; border-radius: 10px; overflow: hidden; box-shadow: 0 2px 8px rgba(0,0,0,0.08); display: flex; flex-direction: column; justify-content: space-between; border: 1px solid #e0e0e0; }
+        .product-card img { width: 100%; height: 160px; object-fit: cover; background: #eee; }
+        .info { padding: 12px; }
+        .info h4 { margin: 0 0 5px; font-size: 16px; color: #004d40; }
+        .info p { margin: 0 0 8px; font-size: 13px; color: #555; }
+        .price { color: #d84315; font-size: 18px; font-weight: bold; }
         
-        .card-actions { padding: 0 10px 10px; }
-        .buy-btn { background: #25D366; color: white; border: none; padding: 9px; width: 100%; border-radius: 5px; font-weight: bold; font-size: 13px; cursor: pointer; margin-bottom: 5px; }
-        .del-btn { background: #ffebee; color: #c62828; border: 1px solid #ffcdd2; padding: 6px; width: 100%; border-radius: 5px; font-size: 12px; cursor: pointer; }
+        .actions { padding: 0 12px 12px; }
+        .wa-btn { background: #25D366; color: white; border: none; padding: 10px; width: 100%; border-radius: 6px; font-weight: bold; font-size: 14px; cursor: pointer; }
+        .wa-btn:hover { background: #1ebe57; }
+        .del-btn { display: none; background: #ffebee; color: #c62828; border: 1px solid #ffcdd2; padding: 6px; width: 100%; border-radius: 5px; font-size: 12px; cursor: pointer; margin-top: 6px; }
 
-        /* Order Popup */
+        /* Order Modal */
         .modal { display: none; position: fixed; z-index: 1000; left: 0; top: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.6); }
         .modal-content { background: white; margin: 12% auto; padding: 20px; border-radius: 10px; width: 88%; max-width: 380px; position: relative; }
         .close { position: absolute; right: 15px; top: 10px; font-size: 24px; cursor: pointer; color: #666; }
-        .modal-group { margin-bottom: 10px; }
-        .modal-group label { display: block; font-size: 13px; font-weight: bold; margin-bottom: 4px; }
-        .modal-group input, .modal-group select, .modal-group textarea { width: 100%; padding: 8px; border: 1px solid #ccc; border-radius: 5px; box-sizing: border-box; }
+        .m-group { margin-bottom: 10px; }
+        .m-group label { display: block; font-size: 13px; font-weight: bold; margin-bottom: 4px; color: #004d40; }
+        .m-group input, .m-group select, .m-group textarea { width: 100%; padding: 8px; border: 1px solid #ccc; border-radius: 5px; box-sizing: border-box; }
     </style>
 </head>
 <body>
 
 <header>
     <h1>Chanda Electronics Store</h1>
-    <p>Karachi Online Electronics Shop • WhatsApp: 0304-3985475</p>
+    <p>Karachi Online Electronics & Electrical Shop • WhatsApp: 0304-3985475</p>
 </header>
 
-<div class="top-bar">
-    🚚 Cash on Delivery Available All Over Karachi!
+<div class="promo-strip">
+    🚚 Cash on Delivery Available Across Karachi!
 </div>
 
 <div class="container">
-    <!-- Direct Product Upload Box -->
-    <div class="add-box">
-        <h3>➕ Naya Item Store Mein Lagayein</h3>
-        <div class="form-row">
+    <!-- Secret Admin Box (Only opens with ?admin=123 in link) -->
+    <div class="admin-box" id="secretAdminBox">
+        <h3>🔒 Admin Panel: Naya Item Add Karein</h3>
+        <div class="form-grid">
             <input type="text" id="pName" placeholder="Item ka Naam (maslan: 12V BLDC Kit)">
             <input type="number" id="pPrice" placeholder="Rate / Qeemat (maslan: 1850)">
         </div>
         <textarea id="pDesc" rows="2" placeholder="Item ki detail likhein..." style="margin-bottom:10px;"></textarea>
-        <label style="font-size:13px; font-weight:bold; color:#1a237e; display:block; margin-bottom:5px;">Mobile Gallery se Tasveer Chunein:</label>
+        <label style="font-size:13px; font-weight:bold; color:#004d40; display:block; margin-bottom:5px;">Gallery se Tasveer Chunein:</label>
         <input type="file" id="pImg" accept="image/*" style="margin-bottom:10px;">
-        <button class="save-btn" onclick="addItem()">Store Par Lagayein</button>
+        <button class="publish-btn" onclick="addItem()">Store Par Lagayein</button>
     </div>
 
-    <div class="section-title">Hamare Products</div>
-    <div class="grid" id="storeGrid"></div>
+    <div class="catalog-title">Hamare Electronics Products</div>
+    <div class="products-grid" id="storeGrid"></div>
 </div>
 
-<!-- Order Popup -->
+<!-- Order Modal -->
 <div id="orderModal" class="modal">
     <div class="modal-content">
         <span class="close" onclick="closeModal()">&times;</span>
-        <h3 style="margin-top:0; color:#1a237e;">Order Book Karein</h3>
-        <p id="mProdName" style="font-weight:bold; color:#e65100;"></p>
-        <div class="modal-group">
+        <h3 style="margin-top:0; color:#004d40;">Order Book Karein</h3>
+        <p id="mProdName" style="font-weight:bold; color:#d84315;"></p>
+        <div class="m-group">
             <label>Aapka Naam:</label>
             <input type="text" id="cName" placeholder="Apna naam likhein">
         </div>
-        <div class="modal-group">
+        <div class="m-group">
             <label>Phone Number:</label>
             <input type="tel" id="cPhone" placeholder="0300-1234567">
         </div>
-        <div class="modal-group">
+        <div class="m-group">
             <label>Karachi ka Ilaqa:</label>
             <select id="cArea" onchange="calcTotal()">
                 <option value="0">North Karachi / Nazimabad (Free Delivery)</option>
@@ -99,17 +100,25 @@
                 <option value="200">Other Karachi Area (+Rs. 200)</option>
             </select>
         </div>
-        <div class="modal-group">
+        <div class="m-group">
             <label>Mukammal Pata:</label>
             <textarea id="cAddr" rows="2" placeholder="Ghar/Dukaan number, gali, block"></textarea>
         </div>
         <p id="mTotal" style="font-weight:bold;"></p>
-        <button class="buy-btn" style="padding:12px; font-size:15px;" onclick="sendOrder()">WhatsApp Par Order Bhejein</button>
+        <button class="wa-btn" style="padding:12px; font-size:15px;" onclick="sendOrder()">WhatsApp Par Order Bhejein</button>
     </div>
 </div>
 
 <script>
-    const sampleItems = [
+    // Check if secret admin link is used (?admin=123)
+    const urlParams = new URLSearchParams(window.location.search);
+    const isSecretAdmin = urlParams.get('admin') === '123';
+
+    if (isSecretAdmin) {
+        document.getElementById("secretAdminBox").style.display = "block";
+    }
+
+    const defaultItems = [
         {
             id: 101,
             name: "12V AC/DC Auto Changeover",
@@ -126,7 +135,7 @@
         }
     ];
 
-    let storeItems = JSON.parse(localStorage.getItem("chandaShopItems")) || sampleItems;
+    let storeItems = JSON.parse(localStorage.getItem("chandaGreenStore")) || defaultItems;
     let selName = "";
     let selPrice = 0;
 
@@ -135,19 +144,19 @@
         grid.innerHTML = "";
         storeItems.forEach((item) => {
             const box = document.createElement("div");
-            box.className = "item-card";
+            box.className = "product-card";
             box.innerHTML = `
                 <div>
                     <img src="${item.img}" alt="${item.name}">
-                    <div class="item-details">
+                    <div class="info">
                         <h4>${item.name}</h4>
                         <p>${item.desc}</p>
-                        <div class="item-price">Rs. ${item.price}</div>
+                        <div class="price">Rs. ${item.price}</div>
                     </div>
                 </div>
-                <div class="card-actions">
-                    <button class="buy-btn" onclick="openModal('${item.name}', ${item.price})">WhatsApp Order</button>
-                    <button class="del-btn" onclick="removeItem(${item.id})">Delete</button>
+                <div class="actions">
+                    <button class="wa-btn" onclick="openModal('${item.name}', ${item.price})">WhatsApp Order</button>
+                    <button class="del-btn" style="display: ${isSecretAdmin ? 'block' : 'none'};" onclick="removeItem(${item.id})">Delete Item</button>
                 </div>
             `;
             grid.appendChild(box);
@@ -186,25 +195,10 @@
         };
         storeItems.unshift(obj);
         try {
-            localStorage.setItem("chandaShopItems", JSON.stringify(storeItems));
+            localStorage.setItem("chandaGreenStore", JSON.stringify(storeItems));
         } catch (err) {
             alert("Tasveer ka size bara hai! Choti tasveer lagayein.");
             storeItems.shift();
             return;
         }
         document.getElementById("pName").value = "";
-        document.getElementById("pPrice").value = "";
-        document.getElementById("pDesc").value = "";
-        document.getElementById("pImg").value = "";
-        showItems();
-        alert("Item kamyabi se add ho gaya!");
-    }
-
-    function removeItem(id) {
-        if (confirm("Is item ko delete karein?")) {
-            storeItems = storeItems.filter(x => x.id !== id);
-            localStorage.setItem("chandaShopItems", JSON.stringify(storeItems));
-            showItems();
-        }
-    }
-
