@@ -5,183 +5,206 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Chanda Electronics Store - Karachi</title>
     <style>
-        body { font-family: Helvetica, Arial, sans-serif; margin: 0; padding: 0; background-color: #f0f2f5; color: #1c1e21; }
-        .navbar { background-color: #1877f2; color: white; padding: 14px 15px; text-align: center; position: sticky; top: 0; z-index: 999; box-shadow: 0 2px 4px rgba(0,0,0,0.1); }
-        .navbar h1 { margin: 0; font-size: 22px; }
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; margin: 0; padding: 0; background-color: #f5f5f5; color: #212121; }
         
-        .profile-header { background: white; box-shadow: 0 1px 2px rgba(0,0,0,0.1); margin-bottom: 15px; }
-        .cover-photo { background: linear-gradient(135deg, #0d47a1, #1877f2); height: 100px; max-width: 800px; margin: 0 auto; display: flex; align-items: center; justify-content: center; color: white; font-size: 18px; font-weight: bold; text-align: center; padding: 0 15px; }
-        .profile-info { max-width: 760px; margin: 0 auto; padding: 15px; text-align: center; }
-        .store-title h2 { margin: 0; font-size: 22px; color: #050505; }
-        .store-title p { margin: 4px 0 0; color: #65676b; font-size: 14px; }
+        /* Modern Store Header */
+        header { background: linear-gradient(90deg, #1a237e, #283593); color: white; padding: 20px 15px; text-align: center; box-shadow: 0 2px 5px rgba(0,0,0,0.2); }
+        header h1 { margin: 0; font-size: 24px; letter-spacing: 0.5px; }
+        header p { margin: 6px 0 0; font-size: 14px; color: #c5cae9; }
+        .top-bar { background: #ff6f00; color: white; text-align: center; padding: 8px; font-size: 13px; font-weight: bold; }
+
+        .container { max-width: 1000px; margin: 15px auto; padding: 0 12px 40px; }
+
+        /* Direct Item Add Box */
+        .add-box { background: white; border-radius: 10px; padding: 16px; box-shadow: 0 2px 8px rgba(0,0,0,0.1); margin-bottom: 20px; border-top: 4px solid #ff6f00; }
+        .add-box h3 { margin: 0 0 12px; color: #1a237e; font-size: 17px; }
+        .form-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 10px; margin-bottom: 10px; }
+        .add-box input, .add-box textarea { width: 100%; padding: 10px; border: 1px solid #ccc; border-radius: 6px; box-sizing: border-box; font-size: 14px; }
+        .save-btn { background: #1a237e; color: white; border: none; padding: 12px; width: 100%; border-radius: 6px; font-weight: bold; font-size: 15px; cursor: pointer; }
+        .save-btn:hover { background: #0d1642; }
+
+        /* Product Grid (2 Columns on Mobile, 3-4 on Desktop) */
+        .section-title { font-size: 18px; font-weight: bold; margin-bottom: 12px; color: #1a237e; border-left: 4px solid #ff6f00; padding-left: 10px; }
+        .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 12px; }
         
-        .feed-container { max-width: 600px; margin: 0 auto; padding: 0 10px 40px; }
+        .item-card { background: white; border-radius: 8px; overflow: hidden; box-shadow: 0 1px 4px rgba(0,0,0,0.12); display: flex; flex-direction: column; justify-content: space-between; }
+        .item-card img { width: 100%; height: 150px; object-fit: cover; background: #eee; }
+        .item-details { padding: 10px; }
+        .item-details h4 { margin: 0 0 5px; font-size: 15px; color: #212121; }
+        .item-details p { margin: 0 0 8px; font-size: 12px; color: #666; }
+        .item-price { color: #e65100; font-size: 17px; font-weight: bold; margin-bottom: 8px; }
+        
+        .card-actions { padding: 0 10px 10px; }
+        .buy-btn { background: #25D366; color: white; border: none; padding: 9px; width: 100%; border-radius: 5px; font-weight: bold; font-size: 13px; cursor: pointer; margin-bottom: 5px; }
+        .del-btn { background: #ffebee; color: #c62828; border: 1px solid #ffcdd2; padding: 6px; width: 100%; border-radius: 5px; font-size: 12px; cursor: pointer; }
 
-        /* Direct Open Post Box */
-        .create-post { background: white; border-radius: 8px; padding: 15px; box-shadow: 0 2px 6px rgba(0,0,0,0.2); margin-bottom: 20px; border: 2px solid #1877f2; }
-        .create-post h3 { margin: 0 0 10px; font-size: 17px; color: #1877f2; border-bottom: 1px solid #eee; padding-bottom: 8px; }
-        .create-post input, .create-post textarea { width: 100%; padding: 10px; margin-bottom: 10px; border: 1px solid #dddfe2; border-radius: 6px; box-sizing: border-box; font-size: 14px; }
-        .post-submit-btn { background: #1877f2; color: white; border: none; padding: 12px; width: 100%; border-radius: 6px; font-weight: bold; font-size: 15px; cursor: pointer; }
-
-        /* Product Post Card */
-        .post-card { background: white; border-radius: 8px; box-shadow: 0 1px 2px rgba(0,0,0,0.2); margin-bottom: 16px; overflow: hidden; }
-        .post-header { padding: 12px 16px; display: flex; justify-content: space-between; align-items: center; }
-        .post-author { display: flex; align-items: center; gap: 10px; }
-        .avatar { width: 40px; height: 40px; background: #1877f2; color: white; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: bold; font-size: 18px; }
-        .author-details h4 { margin: 0; font-size: 15px; }
-        .author-details span { font-size: 12px; color: #65676b; }
-        .del-post-btn { background: #ffebe9; color: #d32f2f; border: 1px solid #ffcdd2; padding: 6px 12px; border-radius: 4px; cursor: pointer; font-size: 12px; font-weight: bold; }
-
-        .post-body { padding: 0 16px 12px; }
-        .post-body h3 { margin: 5px 0; font-size: 18px; color: #050505; }
-        .post-body p { margin: 5px 0; font-size: 14px; color: #1c1e21; }
-        .price-tag { display: inline-block; background: #e8f5e9; color: #2e7d32; font-weight: bold; font-size: 17px; padding: 5px 12px; border-radius: 6px; margin-top: 8px; }
-        .post-image { width: 100%; max-height: 400px; object-fit: cover; display: block; background: #f0f2f5; }
-        .post-footer { padding: 10px 16px; border-top: 1px solid #ced0d4; }
-        .order-btn { width: 100%; background: #25D366; color: white; border: none; padding: 12px; border-radius: 6px; font-weight: bold; font-size: 15px; cursor: pointer; }
-
-        /* Modal */
+        /* Order Popup */
         .modal { display: none; position: fixed; z-index: 1000; left: 0; top: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.6); }
-        .modal-content { background: white; margin: 10% auto; padding: 20px; border-radius: 8px; width: 90%; max-width: 400px; position: relative; }
-        .close { position: absolute; right: 15px; top: 10px; font-size: 24px; cursor: pointer; color: #65676b; }
-        .form-group { margin-bottom: 12px; }
-        .form-group label { display: block; font-size: 13px; font-weight: bold; margin-bottom: 4px; }
-        .form-group input, .form-group select, .form-group textarea { width: 100%; padding: 8px; border: 1px solid #dddfe2; border-radius: 6px; box-sizing: border-box; }
+        .modal-content { background: white; margin: 12% auto; padding: 20px; border-radius: 10px; width: 88%; max-width: 380px; position: relative; }
+        .close { position: absolute; right: 15px; top: 10px; font-size: 24px; cursor: pointer; color: #666; }
+        .modal-group { margin-bottom: 10px; }
+        .modal-group label { display: block; font-size: 13px; font-weight: bold; margin-bottom: 4px; }
+        .modal-group input, .modal-group select, .modal-group textarea { width: 100%; padding: 8px; border: 1px solid #ccc; border-radius: 5px; box-sizing: border-box; }
     </style>
 </head>
 <body>
 
-<div class="navbar">
+<header>
     <h1>Chanda Electronics Store</h1>
+    <p>Karachi Online Electronics Shop • WhatsApp: 0304-3985475</p>
+</header>
+
+<div class="top-bar">
+    🚚 Cash on Delivery Available All Over Karachi!
 </div>
 
-<div class="profile-header">
-    <div class="cover-photo">Chanda Electronics Store - Karachi Official Online Shop</div>
-    <div class="profile-info">
-        <div class="store-title">
-            <h2>Chanda Electronics Store</h2>
-            <p>📍 Karachi • 📞 0304-3985475 • 🚚 Cash on Delivery</p>
+<div class="container">
+    <!-- Direct Product Upload Box -->
+    <div class="add-box">
+        <h3>➕ Naya Item Store Mein Lagayein</h3>
+        <div class="form-row">
+            <input type="text" id="pName" placeholder="Item ka Naam (maslan: 12V BLDC Kit)">
+            <input type="number" id="pPrice" placeholder="Rate / Qeemat (maslan: 1850)">
         </div>
-    </div>
-</div>
-
-<div class="feed-container">
-    <!-- Direct Open Create Post Box -->
-    <div class="create-post">
-        <h3>➕ Nayi Product Post Lagayein</h3>
-        <input type="text" id="prodName" placeholder="Product ka Naam (maslan: 12V BLDC Fan Kit)">
-        <input type="number" id="prodPrice" placeholder="Rate / Qeemat (maslan: 1850)">
-        <textarea id="prodDesc" rows="2" placeholder="Item ki tafseel likhein..."></textarea>
-        <label style="font-size: 14px; color: #1877f2; font-weight: bold; display: block; margin-bottom: 5px;">Gallery se Tasveer Chunein:</label>
-        <input type="file" id="prodImage" accept="image/*">
-        <button class="post-submit-btn" onclick="addProduct()">Post Publish Karein</button>
+        <textarea id="pDesc" rows="2" placeholder="Item ki detail likhein..." style="margin-bottom:10px;"></textarea>
+        <label style="font-size:13px; font-weight:bold; color:#1a237e; display:block; margin-bottom:5px;">Mobile Gallery se Tasveer Chunein:</label>
+        <input type="file" id="pImg" accept="image/*" style="margin-bottom:10px;">
+        <button class="save-btn" onclick="addItem()">Store Par Lagayein</button>
     </div>
 
-    <div id="feedList"></div>
+    <div class="section-title">Hamare Products</div>
+    <div class="grid" id="storeGrid"></div>
 </div>
 
+<!-- Order Popup -->
 <div id="orderModal" class="modal">
     <div class="modal-content">
-        <span class="close" onclick="closeOrderModal()">&times;</span>
-        <h3 style="margin-top:0; color:#1877f2;">WhatsApp Par Order Karein</h3>
-        <p id="selectedProductText" style="font-weight:bold; color:#2e7d32;"></p>
-        <div class="form-group">
+        <span class="close" onclick="closeModal()">&times;</span>
+        <h3 style="margin-top:0; color:#1a237e;">Order Book Karein</h3>
+        <p id="mProdName" style="font-weight:bold; color:#e65100;"></p>
+        <div class="modal-group">
             <label>Aapka Naam:</label>
-            <input type="text" id="custName" placeholder="Mukammal naam likhein">
+            <input type="text" id="cName" placeholder="Apna naam likhein">
         </div>
-        <div class="form-group">
-            <label>Mobile Number:</label>
-            <input type="tel" id="custPhone" placeholder="0300-1234567">
+        <div class="modal-group">
+            <label>Phone Number:</label>
+            <input type="tel" id="cPhone" placeholder="0300-1234567">
         </div>
-        <div class="form-group">
+        <div class="modal-group">
             <label>Karachi ka Ilaqa:</label>
-            <select id="custArea" onchange="updateTotal()">
+            <select id="cArea" onchange="calcTotal()">
                 <option value="0">North Karachi / Nazimabad (Free Delivery)</option>
                 <option value="200">Gulshan / F.B Area / Jauhar (+Rs. 200)</option>
                 <option value="250">Saddar / Clifton / DHA / Korangi (+Rs. 250)</option>
                 <option value="200">Other Karachi Area (+Rs. 200)</option>
             </select>
         </div>
-        <div class="form-group">
-            <label>Mukammal Pata (Address):</label>
-            <textarea id="custAddress" rows="2" placeholder="Ghar/Dukaan number, block, nazdeeki jagah"></textarea>
+        <div class="modal-group">
+            <label>Mukammal Pata:</label>
+            <textarea id="cAddr" rows="2" placeholder="Ghar/Dukaan number, gali, block"></textarea>
         </div>
-        <p id="totalAmountText" style="font-weight:bold;"></p>
-        <button class="order-btn" onclick="sendWhatsAppOrder()">Order Confirm Karein</button>
+        <p id="mTotal" style="font-weight:bold;"></p>
+        <button class="buy-btn" style="padding:12px; font-size:15px;" onclick="sendOrder()">WhatsApp Par Order Bhejein</button>
     </div>
 </div>
 
 <script>
-    const defaultPosts = [
+    const sampleItems = [
         {
-            id: 1,
-            name: "12V AC/DC Auto Changeover Card",
+            id: 101,
+            name: "12V AC/DC Auto Changeover",
             price: 1200,
-            desc: "High quality relay circuit board. Karachi mein Cash on Delivery dastiyab hai.",
-            image: "https://placeholder.com",
-            time: "Karachi Delivery Available"
+            desc: "High quality relay circuit board.",
+            img: "https://placeholder.com"
+        },
+        {
+            id: 102,
+            name: "BLDC Ceiling Fan Controller",
+            price: 1850,
+            desc: "Remote control supported 12V kit.",
+            img: "https://placeholder.com"
         }
     ];
 
-    let posts = JSON.parse(localStorage.getItem("chandaFBPosts")) || defaultPosts;
-    let currentProduct = "";
-    let currentPrice = 0;
+    let storeItems = JSON.parse(localStorage.getItem("chandaShopItems")) || sampleItems;
+    let selName = "";
+    let selPrice = 0;
 
-    function renderFeed() {
-        const feed = document.getElementById("feedList");
-        feed.innerHTML = "";
-        posts.forEach((post) => {
-            const card = document.createElement("div");
-            card.className = "post-card";
-            card.innerHTML = `
-                <div class="post-header">
-                    <div class="post-author">
-                        <div class="avatar">C</div>
-                        <div class="author-details">
-                            <h4>Chanda Electronics Store</h4>
-                            <span>${post.time} • Karachi</span>
-                        </div>
+    function showItems() {
+        const grid = document.getElementById("storeGrid");
+        grid.innerHTML = "";
+        storeItems.forEach((item) => {
+            const box = document.createElement("div");
+            box.className = "item-card";
+            box.innerHTML = `
+                <div>
+                    <img src="${item.img}" alt="${item.name}">
+                    <div class="item-details">
+                        <h4>${item.name}</h4>
+                        <p>${item.desc}</p>
+                        <div class="item-price">Rs. ${item.price}</div>
                     </div>
-                    <button class="del-post-btn" onclick="deletePost(${post.id})">Delete Post</button>
                 </div>
-                <div class="post-body">
-                    <h3>${post.name}</h3>
-                    <p>${post.desc}</p>
-                    <div class="price-tag">Rs. ${post.price}</div>
-                </div>
-                <img class="post-image" src="${post.image}" alt="${post.name}">
-                <div class="post-footer">
-                    <button class="order-btn" onclick="openOrderModal('${post.name}', ${post.price})">💬 WhatsApp Par Order Karein</button>
+                <div class="card-actions">
+                    <button class="buy-btn" onclick="openModal('${item.name}', ${item.price})">WhatsApp Order</button>
+                    <button class="del-btn" onclick="removeItem(${item.id})">Delete</button>
                 </div>
             `;
-            feed.appendChild(card);
+            grid.appendChild(box);
         });
     }
 
-    function addProduct() {
-        const name = document.getElementById("prodName").value;
-        const price = document.getElementById("prodPrice").value;
-        const desc = document.getElementById("prodDesc").value;
-        const imageInput = document.getElementById("prodImage");
+    function addItem() {
+        const name = document.getElementById("pName").value;
+        const price = document.getElementById("pPrice").value;
+        const desc = document.getElementById("pDesc").value;
+        const fileInput = document.getElementById("pImg");
 
         if (!name || !price) {
-            alert("Item ka naam aur rate zaroor likhein.");
+            alert("Item ka naam aur rate zaroor likhein!");
             return;
         }
 
-        if (imageInput.files && imageInput.files[0]) {
+        if (fileInput.files && fileInput.files[0]) {
             const reader = new FileReader();
             reader.onload = function(e) {
-                savePost(name, price, desc, e.target.result);
+                saveData(name, price, desc, e.target.result);
             };
-            reader.readAsDataURL(imageInput.files[0]);
+            reader.readAsDataURL(fileInput.files[0]);
         } else {
-            savePost(name, price, desc, "https://placeholder.com" + encodeURIComponent(name));
+            saveData(name, price, desc, "https://placeholder.com" + encodeURIComponent(name));
         }
     }
 
-    function savePost(name, price, desc, imageData) {
-        const newPost = {
+    function saveData(name, price, desc, imgData) {
+        const obj = {
             id: Date.now(),
             name: name,
             price: parseInt(price),
+            desc: desc || "Best quality electronics item.",
+            img: imgData
+        };
+        storeItems.unshift(obj);
+        try {
+            localStorage.setItem("chandaShopItems", JSON.stringify(storeItems));
+        } catch (err) {
+            alert("Tasveer ka size bara hai! Choti tasveer lagayein.");
+            storeItems.shift();
+            return;
+        }
+        document.getElementById("pName").value = "";
+        document.getElementById("pPrice").value = "";
+        document.getElementById("pDesc").value = "";
+        document.getElementById("pImg").value = "";
+        showItems();
+        alert("Item kamyabi se add ho gaya!");
+    }
+
+    function removeItem(id) {
+        if (confirm("Is item ko delete karein?")) {
+            storeItems = storeItems.filter(x => x.id !== id);
+            localStorage.setItem("chandaShopItems", JSON.stringify(storeItems));
+            showItems();
+        }
+    }
+
